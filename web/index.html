@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sourcebound</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="mark">Sourcebound</p>
+      <h1>Ask the handbook</h1>
+    </div>
+    <p class="count" id="count">Checking the index…</p>
+  </header>
+
+  <p class="lede">
+    Questions about HR policy, IT runbooks, and product docs.
+    The answer cites the passage it came from, or says it is not in the docs.
+  </p>
+
+  <form id="ask-form">
+    <label for="question">Question</label>
+    <div class="row">
+      <input id="question" name="question" type="text" autocomplete="off" required
+             placeholder="How many days of annual leave does a full-time employee get?">
+      <button type="submit" id="ask">Ask</button>
+    </div>
+  </form>
+
+  <p class="status" id="status"></p>
+  <article id="answer" hidden></article>
+  <section id="citations" hidden>
+    <h2>Cited passages</h2>
+    <div id="citation-list"></div>
+  </section>
+
+  <details id="debug" hidden>
+    <summary>Retrieval scores</summary>
+    <div id="scores"></div>
+  </details>
+
+  <footer>
+    <button type="button" id="load-sample" class="text">Index the sample handbook</button>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>API support</title>
+</head>
+<body>
+  <h1>API support</h1>
+  <h2>Rate limits</h2>
+  <p>The public API allows 600 requests per minute for each API key. Above that limit the API returns HTTP 429. The response includes a Retry-After header, in seconds. A key is not raised above 600 without a written capacity request to the product support desk.</p>
+  <h2>Errors</h2>
+  <p>HTTP 401 means the key is missing or revoked. HTTP 403 means the key is valid but the resource is not on the plan. HTTP 409 means a write conflict; retry the write with the latest version id.</p>
+  <h2>Hours</h2>
+  <p>Product support answers on working days from 09:00 to 18:00 IST. A SEV1 API outage is covered by on-call outside those hours. A how-to question waits until the next working day.</p>
+  <h2>Deprecation</h2>
+  <p>A deprecated endpoint is announced 90 days before removal. The announcement is posted on the API changelog and emailed to the key owner.</p>
+</body>
+</html>
