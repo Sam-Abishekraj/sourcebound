@@ -41,5 +41,8 @@ src = ["src", "tests", "eval"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["sourcebound", "tests"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

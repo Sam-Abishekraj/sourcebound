@@ -1,11 +1,11 @@
 from pathlib import Path
 
 from qdrant_client import QdrantClient
-from tests.fakes import FakeEmbedder, FakeReranker
 
 from sourcebound.config import Settings
 from sourcebound.pipeline import Engine
 from sourcebound.refusal import REFUSAL_TEXT
+from tests.fakes import FakeEmbedder, FakeReranker
 
 BODY = "Alpha unique zebra clause is the only rule that matters here for the test."
 
