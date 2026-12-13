@@ -1,0 +1,35 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # The hostname is forced to the host gateway below, so this is the
+      # published Qdrant port. Direct container-to-container packets time out
+      # on some Docker bridge setups; the published port does not.
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_PATH: ""
+      LLM_PROVIDER: extractive
+      DATA_DIR: /app/data
+      CORPUS_DIR: /app/corpus
+      INGEST_ON_START: "true"
+      FASTEMBED_CACHE_PATH: /cache/fastembed
+    extra_hosts:
+      - "qdrant:host-gateway"
+    volumes:
+      - api_data:/app/data
+      - model_cache:/cache/fastembed
+    depends_on:
+      - qdrant
+
+volumes:
+  qdrant_data:
+  api_data:
+  model_cache:
